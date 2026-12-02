@@ -1,0 +1,11 @@
+{
+  "name": "adoralash-cl",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Adora Lashes Talca - Agenda tipo Bupa gratuita y segura con abono previo",
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12",
+    "@netlify/functions": "^6.1.2"
+  }
+}

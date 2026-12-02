@@ -3,168 +3,436 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panel de Administración | Adora Lashes</title>
+  <title>Panel de Agenda &amp; Abonos | Adora Lashes</title>
   <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
   <style>
-    body { background-color: #F5EFEB; min-height: 100vh; display: flex; flex-direction: column; }
-    .admin-wrap { max-width: 720px; margin: 3rem auto; width: 90%; flex-grow: 1; }
-    .admin-card { background: #FFFFFF; border: 1px solid var(--blush-200); border-radius: var(--radius-lg); padding: 2.5rem; box-shadow: var(--shadow-lg); }
-    .admin-header { text-align: center; margin-bottom: 2rem; border-bottom: 1px solid var(--blush-200); padding-bottom: 1.5rem; }
-    .admin-header h1 { font-size: 2rem; color: var(--dark); margin-bottom: 0.3rem; }
-    .admin-header p { font-size: 0.88rem; color: var(--muted); }
-    .pin-screen { text-align: center; padding: 2rem 0; }
-    .pin-input { font-size: 1.8rem; letter-spacing: 8px; text-align: center; width: 200px; margin: 1rem auto; padding: 0.5rem; border: 2px solid var(--rose); border-radius: var(--radius-sm); outline: none; }
-    .admin-section { margin-bottom: 1.8rem; }
-    .admin-section h3 { font-size: 1.15rem; color: var(--rose); margin-bottom: 0.8rem; border-bottom: 1px dashed var(--blush-200); padding-bottom: 0.4rem; }
-    .form-group label { font-size: 0.82rem; font-weight: 700; color: var(--dark); text-transform: uppercase; margin-bottom: 0.4rem; display: block; }
-    .form-help { font-size: 0.76rem; color: var(--muted); margin-top: 0.3rem; }
-    .admin-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--blush-200); }
-    .status-badge-preview { display: inline-block; padding: 0.3rem 0.8rem; border-radius: var(--pill); font-size: 0.8rem; font-weight: 700; }
-    .status-open { background: #E8F5E9; color: #2E7D32; }
-    .status-limited { background: #FFF8E1; color: #F57F17; }
-    .status-closed { background: #FFEBEE; color: #C62828; }
-    .msg-toast { display: none; padding: 0.8rem; border-radius: var(--radius-sm); text-align: center; font-size: 0.88rem; font-weight: 600; margin-bottom: 1.2rem; }
-    .msg-success { background: #E8F5E9; color: #2E7D32; border: 1px solid #A5D6A7; }
-    @media (max-width: 480px) {
-      .admin-wrap { margin: 1.5rem auto; width: 94%; }
-      .admin-card { padding: 1.5rem 1.1rem; }
-      .pin-input { width: 100%; max-width: 200px; font-size: 1.4rem; letter-spacing: 5px; }
-      .admin-header h1 { font-size: 1.6rem; }
+    body { background-color: #FAF3F6; min-height: 100vh; display: flex; flex-direction: column; }
+    .admin-wrap { max-width: 880px; margin: 2.2rem auto; width: 92%; flex-grow: 1; }
+    .admin-card { background: #FFFFFF; border: 1px solid var(--blush-200); border-radius: var(--radius-lg); padding: 2rem; box-shadow: var(--shadow-lg); }
+    .admin-header { text-align: center; margin-bottom: 1.6rem; border-bottom: 1px solid var(--blush-200); padding-bottom: 1.2rem; }
+    .admin-header h1 { font-size: 1.85rem; color: var(--dark); margin-bottom: 0.25rem; }
+    .admin-header p { font-size: 0.86rem; color: var(--muted); }
+    .pin-screen { text-align: center; padding: 1.5rem 0; max-width: 360px; margin: 0 auto; }
+    .pin-input { font-size: 1.6rem; letter-spacing: 6px; text-align: center; width: 100%; max-width: 240px; min-height: 48px; margin: 0.9rem auto 1.1rem; padding: 0.5rem; border: 2px solid var(--rose); border-radius: var(--radius-sm); outline: none; display: block; }
+    .admin-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+    .admin-section { background: var(--bg-page); border: 1px solid var(--blush-200); border-radius: var(--radius-md); padding: 1.3rem; margin-bottom: 1.4rem; }
+    .admin-section h2 { font-size: 1.15rem; color: var(--rose); margin-bottom: 0.85rem; border-bottom: 1px dashed var(--blush-200); padding-bottom: 0.45rem; }
+    .booking-list { display: grid; gap: 0.75rem; }
+    .booking-item { background: #FFFFFF; border: 1px solid var(--blush-200); border-radius: var(--radius-sm); padding: 0.9rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
+    .booking-meta { display: grid; gap: 0.2rem; font-size: 0.84rem; }
+    .booking-meta strong { color: var(--dark); font-size: 0.92rem; }
+    .booking-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .pill-status { display: inline-block; padding: 0.2rem 0.65rem; border-radius: var(--pill); font-size: 0.72rem; font-weight: 700; width: fit-content; }
+    .st-pending { background: #FFF8E1; color: #9E5A00; border: 1px solid #FFE082; }
+    .st-confirmed { background: #E8F5E9; color: #1B5E20; border: 1px solid #A5D6A7; }
+    .st-blocked { background: #ECEFF1; color: #455A64; border: 1px solid #CFD8DC; }
+    .st-free { background: var(--blush-100); color: var(--rose); border: 1px solid var(--blush-200); }
+    .day-slots-admin { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.7rem; margin-top: 1rem; }
+    .slot-admin-card { background: #FFFFFF; border: 1px solid var(--blush-200); border-radius: var(--radius-sm); padding: 0.8rem; display: flex; flex-direction: column; gap: 0.45rem; }
+    .cfg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+    .cfg-field { display: flex; flex-direction: column; gap: 0.25rem; }
+    .cfg-field label { font-size: 0.76rem; font-weight: 700; color: var(--dark); text-transform: uppercase; }
+    .cfg-field input { min-height: 44px; padding: 0.6rem 0.8rem; border: 1px solid var(--blush-200); border-radius: 8px; font: inherit; font-size: max(1rem, 0.9rem); background: #FFFFFF; }
+    .weekdays-row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.35rem; }
+    .weekday-chip { display: inline-flex; align-items: center; gap: 0.35rem; background: #FFFFFF; border: 1px solid var(--blush-200); padding: 0.35rem 0.7rem; border-radius: var(--pill); font-size: 0.8rem; cursor: pointer; }
+    .msg-toast { padding: 0.75rem 1rem; border-radius: var(--radius-sm); text-align: center; font-size: 0.86rem; font-weight: 600; margin-bottom: 1rem; }
+    .msg-success { background: #E8F5E9; color: #1B5E20; border: 1px solid #A5D6A7; }
+    .msg-error { background: #FFEBEE; color: #B71C1C; border: 1px solid #EF9A9A; }
+    @media (max-width: 640px) {
+      .admin-card { padding: 1.3rem 1rem; }
+      .cfg-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <div class="admin-wrap">
+  <main class="admin-wrap">
     <div class="admin-card">
       <div class="admin-header">
         <h1>Adora Lashes ✨</h1>
-        <p>Panel de Control para la Dueña • Sin tocar código</p>
+        <p>Panel Privado de Agenda, Cupos y Abonos</p>
       </div>
 
-      <div id="toast" class="msg-toast msg-success"></div>
+      <div id="toast" class="msg-toast" role="status" aria-live="polite" hidden></div>
 
-      <!-- Pantalla de Acceso con PIN -->
-      <div id="loginScreen" class="pin-screen">
-        <p>Ingresa tu PIN de administradora para editar:</p>
-        <input type="password" id="pinInput" class="pin-input" maxlength="20" placeholder="•••••••••">
-        <br>
-        <button type="button" id="loginBtn" class="btn btn-primary">Ingresar al Panel</button>
-        <p class="form-help" style="margin-top:1rem">Acceso restringido para la administración.</p>
-      </div>
+      <!-- Pantalla de Acceso con PIN (Validación en Servidor) -->
+      <section id="loginScreen" class="pin-screen">
+        <label for="pinInput" style="font-weight:600; font-size:0.92rem; color:var(--dark);">Ingresa tu PIN de seguridad:</label>
+        <input type="password" id="pinInput" class="pin-input" maxlength="20" autocomplete="current-password" placeholder="•••••••••">
+        <button type="button" id="loginBtn" class="btn btn-primary btn-block" style="min-height:48px;">Ingresar al Panel</button>
+        <p style="font-size:0.76rem; color:var(--muted); margin-top:0.9rem;">Sesión cifrada en servidor • Protección anti fuerza bruta.</p>
+      </section>
 
-      <!-- Formulario de Configuración -->
-      <form id="adminForm" style="display:none;" novalidate>
-        
+      <!-- Panel Principal de Gestión -->
+      <section id="adminDashboard" hidden>
+        <div class="admin-top-bar">
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+            <a href="index.html" class="btn btn-outline btn-sm" rel="noopener noreferrer">👁️ Ver Sitio Web</a>
+            <button type="button" id="refreshBtn" class="btn btn-outline btn-sm">🔄 Actualizar</button>
+          </div>
+          <button type="button" id="logoutBtn" class="btn btn-outline btn-sm" style="border-color:#C62828; color:#C62828;">🔒 Cerrar Sesión</button>
+        </div>
+
+        <!-- 1. Reservas Activas & Verificación de Abonos -->
         <div class="admin-section">
-          <h3>1. Canal Oficial de WhatsApp</h3>
-          <div class="form-group">
-            <label for="waPhone">Enlace o Número de WhatsApp:</label>
-            <input type="text" id="waPhone" class="form-group input" style="width:100%; padding:0.75rem; border:1px solid var(--blush-200); border-radius:6px;" required>
-            <p class="form-help">Número con código de Chile sin signos ni espacios (ej. <code>56956407107</code>) o tu enlace.</p>
-          </div>
+          <h2>1. Próximas Citas y Abonos (14 días)</h2>
+          <div id="upcomingList" class="booking-list"></div>
         </div>
 
+        <!-- 2. Control Diario de Cupos y Bloqueos -->
         <div class="admin-section">
-          <h3>2. Barra de Anuncios Superior</h3>
-          <div class="form-group">
-            <label for="announcementText">Texto del Anuncio en la Web:</label>
-            <input type="text" id="announcementText" class="form-group input" style="width:100%; padding:0.75rem; border:1px solid var(--blush-200); border-radius:6px;" maxlength="120" required>
-            <p class="form-help">Ej: "✨ Fibras Coreanas & 100% Higiene • Agendando citas esta semana en Talca"</p>
+          <h2>2. Bloquear o Liberar Horas por Día</h2>
+          <div style="display:flex; gap:0.75rem; align-items:flex-end; flex-wrap:wrap;">
+            <div class="cfg-field" style="min-width:200px;">
+              <label for="adminDatePicker">Seleccionar fecha:</label>
+              <input type="date" id="adminDatePicker">
+            </div>
+            <button type="button" id="toggleDayBtn" class="btn btn-outline btn-sm" style="min-height:44px;">🔒 Cerrar Día</button>
           </div>
+          <div id="daySlotsContainer" class="day-slots-admin"></div>
         </div>
 
-        <div class="admin-section">
-          <h3>3. Estado de la Agenda & Home Studio</h3>
-          <div class="form-group">
-            <label for="agendaStatus">Disponibilidad de Horas:</label>
-            <select id="agendaStatus" style="width:100%; padding:0.75rem; border:1px solid var(--blush-200); border-radius:6px;">
-              <option value="agendando">🟢 Agenda Abierta (Tomando Citas)</option>
-              <option value="ultimos_cupos">🟡 Últimos Cupos del Mes</option>
-              <option value="cerrada">🔴 Agenda Llena por Esta Semana</option>
-            </select>
+        <!-- 3. Configuración de Abono, Horarios y Datos Bancarios -->
+        <form id="configForm" class="admin-section" novalidate>
+          <h2>3. Configuración de Abono, Horarios y Transferencia</h2>
+          <div class="cfg-grid">
+            <div class="cfg-field">
+              <label for="cfgAbonoAmount">Valor Abono Fijo (CLP):</label>
+              <input type="number" id="cfgAbonoAmount" min="0" max="200000" step="500" required>
+            </div>
+            <div class="cfg-field">
+              <label for="cfgHoldMinutes">Minutos espera de abono:</label>
+              <input type="number" id="cfgHoldMinutes" min="10" max="240" required>
+            </div>
+            <div class="cfg-field">
+              <label for="cfgWaPhone">WhatsApp Oficial (sin +):</label>
+              <input type="text" id="cfgWaPhone" inputmode="numeric" maxlength="15" required>
+            </div>
+            <div class="cfg-field">
+              <label for="cfgSlots">Bloques horarios (separados por coma):</label>
+              <input type="text" id="cfgSlots" placeholder="10:00, 12:00, 14:30, 16:30, 18:30" required>
+            </div>
           </div>
 
-          <div class="form-group" style="margin-top:1rem;">
-            <label for="hoursText">Horarios de Atención:</label>
-            <input type="text" id="hoursText" style="width:100%; padding:0.75rem; border:1px solid var(--blush-200); border-radius:6px;" placeholder="Lunes a Sábado: 10:00 - 20:30">
+          <div style="margin:1rem 0;">
+            <span style="font-size:0.76rem; font-weight:700; color:var(--dark); text-transform:uppercase; display:block;">Días cerrados habitualmente:</span>
+            <div class="weekdays-row" id="closedWeekdaysRow">
+              <label class="weekday-chip"><input type="checkbox" value="0"> Domingo</label>
+              <label class="weekday-chip"><input type="checkbox" value="1"> Lunes</label>
+              <label class="weekday-chip"><input type="checkbox" value="2"> Martes</label>
+              <label class="weekday-chip"><input type="checkbox" value="3"> Miércoles</label>
+              <label class="weekday-chip"><input type="checkbox" value="4"> Jueves</label>
+              <label class="weekday-chip"><input type="checkbox" value="5"> Viernes</label>
+              <label class="weekday-chip"><input type="checkbox" value="6"> Sábado</label>
+            </div>
           </div>
 
-          <div class="form-group" style="margin-top:1rem;">
-            <label for="locationNote">Sector del Home Studio en Talca:</label>
-            <input type="text" id="locationNote" style="width:100%; padding:0.75rem; border:1px solid var(--blush-200); border-radius:6px;" placeholder="Home Studio Cómodo y Privado (Talca)">
-            <p class="form-help">Por seguridad, la dirección exacta no se muestra en la web; se indica que se envía por WhatsApp.</p>
+          <h3 style="font-size:1rem; color:var(--dark); margin:1.1rem 0 0.7rem;">🏦 Datos Bancarios para Transferencia</h3>
+          <div class="cfg-grid">
+            <div class="cfg-field">
+              <label for="bankName">Banco:</label>
+              <input type="text" id="bankName" maxlength="60" placeholder="Ej. BancoEstado">
+            </div>
+            <div class="cfg-field">
+              <label for="bankType">Tipo de Cuenta:</label>
+              <input type="text" id="bankType" maxlength="40" placeholder="Ej. CuentaRUT / Vista">
+            </div>
+            <div class="cfg-field">
+              <label for="bankNumber">N° de Cuenta:</label>
+              <input type="text" id="bankNumber" maxlength="40" placeholder="Ej. 19123456">
+            </div>
+            <div class="cfg-field">
+              <label for="bankRut">RUT:</label>
+              <input type="text" id="bankRut" maxlength="20" placeholder="Ej. 19.123.456-7">
+            </div>
+            <div class="cfg-field">
+              <label for="bankHolder">Nombre Titular:</label>
+              <input type="text" id="bankHolder" maxlength="70" placeholder="Nombre completo">
+            </div>
+            <div class="cfg-field">
+              <label for="bankEmail">Correo para comprobantes:</label>
+              <input type="email" id="bankEmail" maxlength="80" placeholder="correo@ejemplo.cl">
+            </div>
           </div>
-        </div>
 
-        <div class="admin-actions">
-          <button type="submit" class="btn btn-primary">
-            💾 Guardar Cambios (Ver en Vivo)
-          </button>
-          
-          <button type="button" id="downloadBtn" class="btn btn-outline">
-            📥 Descargar config.json
-          </button>
-
-          <a href="index.html" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-            👁️ Ver Sitio Web Principal →
-          </a>
-        </div>
-      </form>
-
+          <div style="margin-top:1.2rem;">
+            <button type="submit" id="saveCfgBtn" class="btn btn-primary" style="min-height:48px;">
+              💾 Guardar Configuración y Datos Bancarios
+            </button>
+          </div>
+        </form>
+      </section>
     </div>
-  </div>
+  </main>
 
   <script>
     'use strict';
-    const sha256 = async (str) => {
-      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('adoralash_talca_2026_salt_' + str));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-    };
-    const EXPECTED_HASH = '1332f31a9b613510157f33a31cb75dea40c5cd04c4be1f1f99c1c85491ce419d';
-    const CONFIG_KEY = 'adoralash_admin_config';
-    let failedAttempts = 0;
-    let lockUntil = 0;
 
     const loginScreen = document.getElementById('loginScreen');
-    const adminForm = document.getElementById('adminForm');
+    const dashboard = document.getElementById('adminDashboard');
     const pinInput = document.getElementById('pinInput');
     const loginBtn = document.getElementById('loginBtn');
     const toast = document.getElementById('toast');
+    const datePicker = document.getElementById('adminDatePicker');
 
-    // Manejo de Login con Criptografía y Protección Anti Fuerza Bruta
-    loginBtn.addEventListener('click', async () => {
-      const now = Date.now();
-      if (now < lockUntil) {
-        const waitSec = Math.ceil((lockUntil - now) / 1000);
-        alert(`⚠️ Demasiados intentos fallidos. Por seguridad, espera ${waitSec} segundos.`);
+    let currentDayClosed = false;
+
+    const showToast = (msg, isError = false) => {
+      toast.textContent = msg;
+      toast.className = `msg-toast ${isError ? 'msg-error' : 'msg-success'}`;
+      toast.hidden = false;
+      setTimeout(() => { toast.hidden = true; }, 4000);
+    };
+
+    const apiAdmin = async (method, body = null, query = '') => {
+      const opts = {
+        method,
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+      };
+      if (body) opts.body = JSON.stringify(body);
+      const res = await fetch(`/api/admin${query}`, opts);
+      const data = await res.json().catch(() => ({}));
+      return { ok: res.ok, status: res.status, data };
+    };
+
+    const setAuthView = (authenticated) => {
+      loginScreen.hidden = authenticated;
+      dashboard.hidden = !authenticated;
+      if (!authenticated) pinInput.focus();
+    };
+
+    const formatClp = (n) => `$${Number(n || 0).toLocaleString('es-CL')} CLP`;
+
+    const renderUpcoming = (items) => {
+      const container = document.getElementById('upcomingList');
+      container.replaceChildren();
+
+      if (!items || items.length === 0) {
+        const empty = document.createElement('p');
+        empty.style.fontSize = '0.85rem';
+        empty.style.color = 'var(--muted)';
+        empty.textContent = 'No hay citas pendientes ni confirmadas para los próximos 14 días.';
+        container.appendChild(empty);
         return;
       }
 
-      const inputVal = pinInput.value.trim();
-      if (!inputVal) return;
+      items.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'booking-item';
 
-      const hash = await sha256(inputVal);
-      if (hash === EXPECTED_HASH) {
-        failedAttempts = 0;
-        loginScreen.style.display = 'none';
-        adminForm.style.display = 'block';
-        loadValues();
-      } else {
-        failedAttempts++;
-        pinInput.value = '';
-        pinInput.focus();
-        if (failedAttempts >= 3) {
-          lockUntil = Date.now() + 60000;
-          alert('⚠️ 3 intentos fallidos. Bloqueo temporal por 60 segundos por seguridad.');
+        const meta = document.createElement('div');
+        meta.className = 'booking-meta';
+
+        const badge = document.createElement('span');
+        badge.className = `pill-status ${item.status === 'confirmed' ? 'st-confirmed' : 'st-pending'}`;
+        if (item.status === 'confirmed') {
+          badge.textContent = `✅ Confirmada • ${item.id}`;
         } else {
-          alert(`PIN de acceso incorrecto. (Intento ${failedAttempts}/3)`);
+          const minsLeft = Math.max(0, Math.ceil(((item.expiresAt || 0) - Date.now()) / 60000));
+          badge.textContent = `⏳ Esperando Abono (${minsLeft} min) • ${item.id}`;
         }
+
+        const title = document.createElement('strong');
+        title.textContent = `${item.date} • ${item.time} — ${item.clientName || 'Clienta'}`;
+
+        const sub = document.createElement('span');
+        sub.style.color = 'var(--muted)';
+        sub.textContent = `${item.service} • WhatsApp: ${item.clientPhone || '-'}`;
+
+        meta.append(badge, title, sub);
+
+        const actions = document.createElement('div');
+        actions.className = 'booking-actions';
+
+        if (item.clientPhone) {
+          const waDigits = item.clientPhone.replace(/\D/g, '');
+          const waLink = document.createElement('a');
+          waLink.className = 'btn btn-outline btn-sm';
+          waLink.href = `https://api.whatsapp.com/send?phone=${encodeURIComponent(waDigits)}`;
+          waLink.target = '_blank';
+          waLink.rel = 'noopener noreferrer';
+          waLink.textContent = '💬 WhatsApp';
+          actions.appendChild(waLink);
+        }
+
+        if (item.status === 'pending_abono') {
+          const confirmBtn = document.createElement('button');
+          confirmBtn.type = 'button';
+          confirmBtn.className = 'btn btn-primary btn-sm';
+          confirmBtn.textContent = '✅ Confirmar Abono';
+          confirmBtn.addEventListener('click', async () => {
+            const r = await apiAdmin('POST', { action: 'confirm', date: item.date, time: item.time });
+            if (r.ok) {
+              showToast(`✓ Abono confirmado para ${item.clientName} (${item.time})`);
+              loadDashboard(datePicker.value);
+            } else {
+              showToast(r.data.error || 'Error al confirmar', true);
+            }
+          });
+          actions.appendChild(confirmBtn);
+        }
+
+        const relBtn = document.createElement('button');
+        relBtn.type = 'button';
+        relBtn.className = 'btn btn-outline btn-sm';
+        relBtn.textContent = '🗑️ Liberar Hora';
+        relBtn.addEventListener('click', async () => {
+          if (!confirm(`¿Liberar la hora ${item.date} ${item.time}?`)) return;
+          const r = await apiAdmin('POST', { action: 'release', date: item.date, time: item.time });
+          if (r.ok) {
+            showToast('✓ Hora liberada');
+            loadDashboard(datePicker.value);
+          } else {
+            showToast(r.data.error || 'Error al liberar', true);
+          }
+        });
+        actions.appendChild(relBtn);
+
+        card.append(meta, actions);
+        container.appendChild(card);
+      });
+    };
+
+    const renderDaySlots = (slots, dateStr, isClosed) => {
+      const container = document.getElementById('daySlotsContainer');
+      const toggleBtn = document.getElementById('toggleDayBtn');
+      currentDayClosed = isClosed;
+      toggleBtn.textContent = isClosed ? '🔓 Reabrir este Día' : '🔒 Cerrar Día Completo';
+      container.replaceChildren();
+
+      if (isClosed) {
+        const notice = document.createElement('p');
+        notice.style.gridColumn = '1 / -1';
+        notice.style.fontSize = '0.85rem';
+        notice.style.color = '#B71C1C';
+        notice.textContent = 'Este día está cerrado manualmente para todo público.';
+        container.appendChild(notice);
+        return;
+      }
+
+      slots.forEach((slot) => {
+        const card = document.createElement('div');
+        card.className = 'slot-admin-card';
+
+        const top = document.createElement('div');
+        top.style.display = 'flex';
+        top.style.justifyContent = 'space-between';
+        top.style.alignItems = 'center';
+
+        const tEl = document.createElement('strong');
+        tEl.textContent = slot.time;
+
+        const st = document.createElement('span');
+        if (slot.status === 'available') {
+          st.className = 'pill-status st-free';
+          st.textContent = 'Libre';
+        } else if (slot.status === 'confirmed') {
+          st.className = 'pill-status st-confirmed';
+          st.textContent = 'Confirmada';
+        } else if (slot.status === 'pending_abono') {
+          st.className = 'pill-status st-pending';
+          st.textContent = 'En Abono';
+        } else {
+          st.className = 'pill-status st-blocked';
+          st.textContent = 'Bloqueada';
+        }
+        top.append(tEl, st);
+
+        const who = document.createElement('small');
+        who.style.color = 'var(--muted)';
+        who.textContent = slot.clientName ? `${slot.clientName} (${slot.id})` : (slot.status === 'blocked' ? 'Cerrado por estudio' : 'Disponible para agendar');
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-outline btn-sm';
+        if (slot.status === 'available') {
+          btn.textContent = '🔒 Bloquear Hora';
+          btn.addEventListener('click', async () => {
+            const r = await apiAdmin('POST', { action: 'block_slot', date: dateStr, time: slot.time });
+            if (r.ok) {
+              showToast(`Hora ${slot.time} bloqueada`);
+              loadDashboard(dateStr);
+            } else {
+              showToast(r.data.error || 'Error', true);
+            }
+          });
+        } else {
+          btn.textContent = '🔓 Liberar';
+          btn.addEventListener('click', async () => {
+            if (slot.status !== 'blocked' && !confirm(`¿Seguro de liberar la cita de ${slot.clientName || slot.time}?`)) return;
+            const r = await apiAdmin('POST', { action: 'release', date: dateStr, time: slot.time });
+            if (r.ok) {
+              showToast(`Hora ${slot.time} liberada`);
+              loadDashboard(dateStr);
+            } else {
+              showToast(r.data.error || 'Error', true);
+            }
+          });
+        }
+
+        card.append(top, who, btn);
+        container.appendChild(card);
+      });
+    };
+
+    const populateConfig = (cfg) => {
+      if (!cfg) return;
+      document.getElementById('cfgAbonoAmount').value = cfg.abonoAmount ?? 5000;
+      document.getElementById('cfgHoldMinutes').value = cfg.holdMinutes ?? 45;
+      document.getElementById('cfgWaPhone').value = cfg.whatsappPhone || '56956407107';
+      document.getElementById('cfgSlots').value = (cfg.slots || []).join(', ');
+
+      const closedSet = new Set(cfg.closedWeekdays || []);
+      document.querySelectorAll('#closedWeekdaysRow input[type="checkbox"]').forEach((cb) => {
+        cb.checked = closedSet.has(Number(cb.value));
+      });
+
+      const b = cfg.bankInfo || {};
+      document.getElementById('bankName').value = b.bankName || '';
+      document.getElementById('bankType').value = b.accountType || '';
+      document.getElementById('bankNumber').value = b.accountNumber || '';
+      document.getElementById('bankRut').value = b.rut || '';
+      document.getElementById('bankHolder').value = b.holderName || '';
+      document.getElementById('bankEmail').value = b.email || '';
+    };
+
+    const loadDashboard = async (targetDate = '') => {
+      const q = targetDate ? `?date=${encodeURIComponent(targetDate)}` : '';
+      const r = await apiAdmin('GET', null, q);
+      if (r.status === 401) {
+        setAuthView(false);
+        return;
+      }
+      if (!r.ok) {
+        showToast('No se pudo conectar con la agenda en el servidor.', true);
+        return;
+      }
+      setAuthView(true);
+      datePicker.value = r.data.selectedDate;
+      renderUpcoming(r.data.upcoming || []);
+      renderDaySlots(r.data.daySlots || [], r.data.selectedDate, Boolean(r.data.isManualClosed));
+      populateConfig(r.data.config);
+    };
+
+    loginBtn.addEventListener('click', async () => {
+      const pin = pinInput.value.trim();
+      if (!pin) return;
+      loginBtn.disabled = true;
+      const r = await apiAdmin('POST', { action: 'login', pin });
+      loginBtn.disabled = false;
+      pinInput.value = '';
+      if (r.ok) {
+        loadDashboard();
+      } else {
+        showToast(r.data.error || 'PIN incorrecto.', true);
+        pinInput.focus();
       }
     });
 
@@ -172,68 +440,71 @@
       if (e.key === 'Enter') loginBtn.click();
     });
 
-    // Cargar valores existentes
-    function loadValues() {
-      let cfg = {
-        whatsappPhone: "56956407107",
-        announcement: "✨ Fibras Coreanas & 100% Higiene • Atención en Home Studio Cómodo y Privado en Talca • Cita Previa",
-        studioStatus: "agendando",
-        hours: "Lunes a Sábado: 10:00 - 20:30 (Previa reserva)",
-        locationNote: "Talca (Home Studio Privado - Dirección enviada al agendar por seguridad)"
-      };
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await apiAdmin('POST', { action: 'logout' });
+      setAuthView(false);
+      showToast('Sesión cerrada con seguridad.');
+    });
 
-      const saved = localStorage.getItem(CONFIG_KEY);
-      if (saved) {
-        try { cfg = { ...cfg, ...JSON.parse(saved) }; } catch(e) {}
+    document.getElementById('refreshBtn').addEventListener('click', () => loadDashboard(datePicker.value));
+    datePicker.addEventListener('change', () => loadDashboard(datePicker.value));
+
+    document.getElementById('toggleDayBtn').addEventListener('click', async () => {
+      const r = await apiAdmin('POST', {
+        action: 'toggle_day',
+        date: datePicker.value,
+        closed: !currentDayClosed,
+      });
+      if (r.ok) {
+        showToast(!currentDayClosed ? 'Día cerrado para reservas' : 'Día reabierto');
+        loadDashboard(datePicker.value);
+      } else {
+        showToast(r.data.error || 'Error', true);
       }
+    });
 
-      document.getElementById('waPhone').value = cfg.whatsappPhone || '';
-      document.getElementById('announcementText').value = cfg.announcement || '';
-      document.getElementById('agendaStatus').value = cfg.studioStatus || 'agendando';
-      document.getElementById('hoursText').value = cfg.hours || '';
-      document.getElementById('locationNote').value = cfg.locationNote || '';
-    }
-
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.style.display = 'block';
-      setTimeout(() => { toast.style.display = 'none'; }, 3500);
-    }
-
-    // Guardar cambios
-    adminForm.addEventListener('submit', (e) => {
+    document.getElementById('configForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const cfg = {
-        whatsappPhone: document.getElementById('waPhone').value.trim(),
-        announcement: document.getElementById('announcementText').value.trim(),
-        studioStatus: document.getElementById('agendaStatus').value,
-        hours: document.getElementById('hoursText').value.trim(),
-        locationNote: document.getElementById('locationNote').value.trim()
+      const saveBtn = document.getElementById('saveCfgBtn');
+      saveBtn.disabled = true;
+
+      const slots = document.getElementById('cfgSlots').value
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      const closedWeekdays = Array.from(
+        document.querySelectorAll('#closedWeekdaysRow input:checked')
+      ).map((cb) => Number(cb.value));
+
+      const payload = {
+        abonoAmount: Number(document.getElementById('cfgAbonoAmount').value),
+        holdMinutes: Number(document.getElementById('cfgHoldMinutes').value),
+        whatsappPhone: document.getElementById('cfgWaPhone').value.trim(),
+        slots,
+        closedWeekdays,
+        bankInfo: {
+          bankName: document.getElementById('bankName').value.trim(),
+          accountType: document.getElementById('bankType').value.trim(),
+          accountNumber: document.getElementById('bankNumber').value.trim(),
+          rut: document.getElementById('bankRut').value.trim(),
+          holderName: document.getElementById('bankHolder').value.trim(),
+          email: document.getElementById('bankEmail').value.trim(),
+        },
       };
 
-      localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg));
-      showToast('✓ ¡Cambios guardados con éxito en este navegador!');
+      const r = await apiAdmin('POST', { action: 'save_config', config: payload });
+      saveBtn.disabled = false;
+      if (r.ok) {
+        showToast(`✓ Configuración guardada (${formatClp(r.data.config.abonoAmount)})`);
+        loadDashboard(datePicker.value);
+      } else {
+        showToast(r.data.error || 'Error al guardar configuración', true);
+      }
     });
 
-    // Descargar config.json para subirlo al hosting
-    document.getElementById('downloadBtn').addEventListener('click', () => {
-      const cfg = {
-        whatsappPhone: document.getElementById('waPhone').value.trim(),
-        announcement: document.getElementById('announcementText').value.trim(),
-        studioStatus: document.getElementById('agendaStatus').value,
-        hours: document.getElementById('hoursText').value.trim(),
-        locationNote: document.getElementById('locationNote').value.trim()
-      };
-
-      const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'config.json';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('✓ Descarga de config.json lista para actualizar.');
-    });
+    // Verificar si ya hay sesión activa
+    loadDashboard();
   </script>
 </body>
 </html>

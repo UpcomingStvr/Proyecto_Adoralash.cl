@@ -1,13 +1,59 @@
 # ==============================================================================
 # CONFIGURACIÓN DE DESPLIEGUE NETLIFY PARA ADORALASH.CL
-# Sitio 100% estático (Sin comandos de compilación como hugo / npm build)
+# Sitio estático + Funciones Serverless + Blobs (100% Gratuito)
 # ==============================================================================
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
 
 [build]
-  # Dejar vacío: No requiere comando de compilación (evita el error 'hugo: command not found')
   command = ""
-  # Publicar la raíz del proyecto donde están index.html, style.css, main.js e images/
   publish = "."
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Bloquear acceso estático a código de backend, scripts y manifiestos
+[[redirects]]
+  from = "/netlify/*"
+  to = "/index.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/node_modules/*"
+  to = "/index.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package.json"
+  to = "/index.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package-lock.json"
+  to = "/index.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/*.py"
+  to = "/index.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/index.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/README.md"
+  to = "/index.html"
+  status = 404
+  force = true
 
 [[headers]]
   for = "/*"

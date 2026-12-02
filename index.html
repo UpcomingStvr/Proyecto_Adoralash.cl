@@ -518,43 +518,39 @@
       </div>
     </section>
 
-    <!-- Agendamiento Psicológicamente Fácil (Estilo Bupa / 3 Pasos Visuales) -->
+    <!-- Agendamiento Tipo Bupa (3 Pasos + Abono Previo) -->
     <section id="agendar" class="section booking-section">
       <div class="container contact-container">
         <div class="section-head text-center">
-          <span class="section-kicker">Citas en Talca • Sin Fricción</span>
-          <h2>Agenda tu Cita en 2 Pasos</h2>
+          <span class="section-kicker">Agenda Online en Vivo • Talca</span>
+          <h2>Reserva tu Hora en 3 Pasos</h2>
           <p class="section-desc">
-            Rápido y sin esperas. Elige tu técnica favorita y coordinamos tu horario directo en WhatsApp.
+            Elige tu técnica, selecciona día y horario disponible tipo Bupa, y asegura tu cupo transfiriendo el abono previo.
           </p>
         </div>
 
         <div class="bupa-card" id="bookingStepper">
-          <!-- Barra de Progreso Visual Minimalista -->
-          <div class="stepper-header">
+          <!-- Barra de Progreso Semántica -->
+          <nav class="stepper-header" aria-label="Progreso de reserva">
             <div class="stepper-progress-track">
-              <div class="stepper-progress-fill" id="progressFill" style="width: 50%;"></div>
+              <div class="stepper-progress-fill" id="progressFill" style="width: 33%;"></div>
             </div>
-            <div class="stepper-steps-indicator">
-              <span class="step-num-pill active" id="pillStep1">1. Elige tu Mirada</span>
-              <span class="step-num-pill" id="pillStep2">2. Tu Nombre & Cupo</span>
-            </div>
-          </div>
+            <ol class="stepper-steps-indicator">
+              <li class="step-num-pill active" id="pillStep1" aria-current="step">1. Técnica</li>
+              <li class="step-num-pill" id="pillStep2">2. Día y Hora</li>
+              <li class="step-num-pill" id="pillStep3">3. Datos y Abono</li>
+            </ol>
+          </nav>
 
-          <!-- Trampa Antispam Oculta (Honeypot) -->
-          <div class="hp-trap" aria-hidden="true" style="display:none;">
-            <input type="text" id="websiteTrap" name="website_trap" tabindex="-1" autocomplete="off">
-          </div>
-
-          <!-- PASO 1: Selección de Efecto en 1 Clic -->
+          <!-- PASO 1: Selección de Técnica -->
           <div class="bupa-step-pane" id="paneStep1">
-            <h3 class="bupa-question">¿Qué efecto deseas lucir en tu mirada?</h3>
-            <p class="bupa-sub">Toca tu favorito para continuar de inmediato:</p>
-            
+            <h3 class="bupa-question" id="step1Heading" tabindex="-1">¿Qué técnica deseas lucir?</h3>
+            <p class="bupa-sub">Toca una opción para ver los horarios disponibles:</p>
+
             <div class="bupa-choices-grid">
               <button type="button" class="bupa-choice-btn" data-service="Las Clásicas (Pelo a Pelo)">
                 <span class="bupa-choice-badge">Efecto Natural</span>
-                <span class="bupa-choice-icon">🌿</span>
+                <span class="bupa-choice-icon" aria-hidden="true">🌿</span>
                 <span class="bupa-choice-info">
                   <strong>Las Clásicas</strong>
                   <small>Efecto rímel sutil para diario</small>
@@ -563,7 +559,7 @@
 
               <button type="button" class="bupa-choice-btn featured-choice" data-service="Volumen Tupido">
                 <span class="bupa-choice-badge">Más Pedido ⭐</span>
-                <span class="bupa-choice-icon">👑</span>
+                <span class="bupa-choice-icon" aria-hidden="true">👑</span>
                 <span class="bupa-choice-info">
                   <strong>Volumen Tupido</strong>
                   <small>Densidad aterciopelada y glamour</small>
@@ -572,7 +568,7 @@
 
               <button type="button" class="bupa-choice-btn" data-service="Wispy / Cat Eye">
                 <span class="bupa-choice-badge">Tendencia Chic</span>
-                <span class="bupa-choice-icon">✨</span>
+                <span class="bupa-choice-icon" aria-hidden="true">✨</span>
                 <span class="bupa-choice-info">
                   <strong>Wispy o Cat Eye</strong>
                   <small>Espigas en capas y efecto rasgado</small>
@@ -581,7 +577,7 @@
 
               <button type="button" class="bupa-choice-btn" data-service="Lifting de Pestañas + Nutrición">
                 <span class="bupa-choice-badge">Pestaña Propia</span>
-                <span class="bupa-choice-icon">🌸</span>
+                <span class="bupa-choice-icon" aria-hidden="true">🌸</span>
                 <span class="bupa-choice-info">
                   <strong>Lifting + Tinte</strong>
                   <small>Curvatura de tu pestaña natural</small>
@@ -590,64 +586,144 @@
 
               <button type="button" class="bupa-choice-btn" data-service="Combo: Cejas x Pestañas Punto por Punto">
                 <span class="bupa-choice-badge">Mirada Total</span>
-                <span class="bupa-choice-icon">💖</span>
+                <span class="bupa-choice-icon" aria-hidden="true">💖</span>
                 <span class="bupa-choice-info">
                   <strong>Cejas x Pestañas</strong>
                   <small>Diseño integral de alta definición</small>
                 </span>
               </button>
 
-              <button type="button" class="bupa-choice-btn" data-service="Asesoría Personalizada / Ver Catálogo">
+              <button type="button" class="bupa-choice-btn" data-service="Asesoría Personalizada / Diseño">
                 <span class="bupa-choice-badge">Asesoría Libre</span>
-                <span class="bupa-choice-icon">💬</span>
+                <span class="bupa-choice-icon" aria-hidden="true">💬</span>
                 <span class="bupa-choice-info">
                   <strong>No estoy segura</strong>
-                  <small>Quiero asesoría directa en WhatsApp</small>
+                  <small>Definimos juntas tu diseño ideal</small>
                 </span>
               </button>
             </div>
           </div>
 
-          <!-- PASO 2: Tu Nombre y Confirmación Directa a WhatsApp -->
-          <div class="bupa-step-pane" id="paneStep2" style="display:none;">
-            <h3 class="bupa-question">¡Casi listo! ¿Cómo te llamas?</h3>
-            <p class="bupa-sub">Solo tu nombre para atenderte de forma personalizada:</p>
+          <!-- PASO 2: Calendario de Días y Bloques Horarios Tipo Bupa -->
+          <div class="bupa-step-pane" id="paneStep2" hidden>
+            <h3 class="bupa-question" id="step2Heading" tabindex="-1">Elige tu día y hora disponible</h3>
+            <p class="bupa-sub">Servicio: <strong id="step2ServiceLabel">Las Clásicas</strong></p>
 
-            <div class="bupa-input-wrap">
-              <input type="text" id="clientName" placeholder="Escribe tu nombre (Ej. Camila)" maxlength="40" class="bupa-name-input" autocomplete="name">
+            <div class="bupa-picker-group">
+              <span class="bupa-picker-label">1. Selecciona un día:</span>
+              <div class="bupa-days-strip" id="bupaDaysGrid" role="radiogroup" aria-label="Días disponibles"></div>
             </div>
+
+            <div class="bupa-picker-group">
+              <span class="bupa-picker-label">2. Horarios disponibles (<span id="selectedDateReadable">cargando...</span>):</span>
+              <div class="bupa-slots-grid" id="bupaSlotsGrid" role="radiogroup" aria-label="Horarios disponibles"></div>
+            </div>
+
+            <div class="bupa-slot-legend" aria-hidden="true">
+              <span><i class="legend-dot dot-free"></i> Disponible</span>
+              <span><i class="legend-dot dot-busy"></i> Reservada / Ocupada</span>
+            </div>
+
+            <div class="form-feedback" id="step2Feedback" role="status" aria-live="polite"></div>
+
+            <div class="bupa-nav-actions">
+              <button type="button" class="btn btn-outline" id="bupaBackTo1">← Cambiar técnica</button>
+              <button type="button" class="btn btn-primary btn-block-cta" id="bupaGoTo3" disabled>
+                Continuar al Abono →
+              </button>
+            </div>
+          </div>
+
+          <!-- PASO 3: Datos Personales + Resumen de Abono Previo -->
+          <div class="bupa-step-pane" id="paneStep3" hidden>
+            <h3 class="bupa-question" id="step3Heading" tabindex="-1">Confirma tus datos y realiza el abono</h3>
+            <p class="bupa-sub">Apartaremos tu hora de inmediato para que transfieras sin apuros:</p>
 
             <div class="bupa-summary-card">
               <div class="summary-item">
-                <span class="sum-lbl">Servicio elegido:</span>
+                <span class="sum-lbl">Técnica:</span>
                 <strong id="summaryServiceText">Las Clásicas</strong>
               </div>
               <div class="summary-item">
-                <span class="sum-lbl">Modalidad:</span>
-                <strong>Home Studio Privado en Talca</strong>
+                <span class="sum-lbl">Día y Hora:</span>
+                <strong id="summarySlotText">-</strong>
+              </div>
+              <div class="summary-item">
+                <span class="sum-lbl">Abono de reserva:</span>
+                <strong id="summaryAbonoText">Abono único (descontable)</strong>
               </div>
             </div>
 
             <div class="bupa-trust-note">
-              <span>💬</span>
-              <p><strong>Coordinación directa por WhatsApp:</strong> La dueña te confirmará los días y horarios libres de esta semana de forma inmediata, sin lapsos rígidos ni confusiones.</p>
+              <span aria-hidden="true">💳</span>
+              <p><strong>Reserva segura con abono previo:</strong> El abono se descuenta del valor total de tu cita (precios totales se consultan por WhatsApp). Tu hora queda pre-reservada por <strong id="summaryHoldText">45 minutos</strong> para enviar tu comprobante.</p>
             </div>
 
-            <div class="privacy-tiny-row">
-              <label class="privacy-check" style="font-size:0.75rem;">
-                <input type="checkbox" id="privacyConsent" checked required>
-                <span>Acepto coordinar mi cita por canal privado cifrado (Ley N° 19.628 de Protección de Datos).</span>
-              </label>
+            <form id="bupaBookingForm" class="bupa-form-fields" novalidate>
+              <!-- Trampa Antispam Oculta (Honeypot) -->
+              <div class="hp-trap" aria-hidden="true" hidden>
+                <input type="text" id="websiteTrap" name="website_trap" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="bupa-field-group">
+                <label for="clientName">Tu nombre completo <span aria-hidden="true">*</span></label>
+                <input type="text" id="clientName" name="clientName" class="bupa-text-input" minlength="2" maxlength="50" autocomplete="name" required placeholder="Ej. Camila Rojas" aria-describedby="clientNameHint">
+                <span id="clientNameHint" class="bupa-field-hint">Mínimo 2 letras, tal como aparecerá en tu ficha.</span>
+              </div>
+
+              <div class="bupa-field-group">
+                <label for="clientPhone">Tu WhatsApp de contacto <span aria-hidden="true">*</span></label>
+                <input type="tel" id="clientPhone" name="clientPhone" class="bupa-text-input" inputmode="tel" minlength="8" maxlength="18" autocomplete="tel" required placeholder="Ej. +56 9 8765 4321" aria-describedby="clientPhoneHint">
+                <span id="clientPhoneHint" class="bupa-field-hint">Solo para confirmar tu cita y enviarte la ubicación exacta.</span>
+              </div>
+
+              <div class="privacy-tiny-row">
+                <label class="privacy-check" for="privacyConsent">
+                  <input type="checkbox" id="privacyConsent" name="privacyConsent" required>
+                  <span>Acepto reservar bajo la Ley N° 19.628 (tus datos se usan únicamente para gestionar tu cita).</span>
+                </label>
+              </div>
+
+              <div class="form-feedback" id="formFeedback" role="alert" aria-live="polite"></div>
+
+              <div class="bupa-nav-actions">
+                <button type="button" class="btn btn-outline" id="bupaBackTo2">← Cambiar hora</button>
+                <button type="submit" class="btn btn-primary btn-block-cta" id="bupaSubmitBooking">
+                  Apartar Hora y Ver Datos de Abono ✨
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- PASO 4: Hora Pre-Reservada + Datos Bancarios + Comprobante a WhatsApp -->
+          <div class="bupa-step-pane" id="paneStep4" hidden>
+            <div class="bupa-hold-badge">⏳ Hora Pre-Reservada • Código <strong id="resCodeText">AD-0000</strong></div>
+            <h3 class="bupa-question" id="step4Heading" tabindex="-1">¡Hora apartada! Completa tu abono</h3>
+            <p class="bupa-sub">Tienes <strong id="resHoldText">45 minutos</strong> para transferir y enviar el comprobante por WhatsApp.</p>
+
+            <div class="bupa-summary-card">
+              <div class="summary-item"><span class="sum-lbl">Técnica:</span> <strong id="resServiceText">-</strong></div>
+              <div class="summary-item"><span class="sum-lbl">Fecha:</span> <strong id="resDateText">-</strong></div>
+              <div class="summary-item"><span class="sum-lbl">Hora:</span> <strong id="resTimeText">-</strong></div>
+              <div class="summary-item"><span class="sum-lbl">Monto a transferir:</span> <strong id="resAbonoText">Abono de reserva</strong></div>
             </div>
 
-            <div class="bupa-nav-actions">
-              <button type="button" class="btn btn-outline" id="bupaBackTo1">← Cambiar servicio</button>
-              <button type="button" class="btn btn-primary btn-block-cta" id="bupaSubmitBooking">
-                Consultar Cupos en WhatsApp ✨
+            <div class="bank-transfer-card" id="bankDetailsBox">
+              <h4>🏦 Datos para Transferencia (0% comisión)</h4>
+              <div id="bankFieldsList" class="bank-fields-list"></div>
+              <button type="button" class="btn btn-outline btn-sm" id="copyBankBtn">📋 Copiar Datos de Transferencia</button>
+              <div id="copyFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="bupa-nav-actions" style="flex-direction:column; align-items:center;">
+              <button type="button" class="btn btn-primary btn-block-cta" id="sendReceiptWaBtn">
+                💬 Ya transferí — Enviar Comprobante por WhatsApp ✨
               </button>
+              <div style="display:flex; gap:0.75rem; flex-wrap:wrap; justify-content:center; margin-top:0.4rem;">
+                <button type="button" class="btn btn-outline btn-sm" id="cancelHoldBtn">Cancelar y liberar hora</button>
+                <button type="button" class="btn btn-outline btn-sm" id="newBookingBtn">Hacer otra reserva</button>
+              </div>
             </div>
-            
-            <div class="form-feedback" id="formFeedback" role="alert" aria-live="polite"></div>
           </div>
         </div>
       </div>
@@ -697,170 +773,6 @@
       <small>© 2026 Adora Lashes (@adoralash.cl). Talca, Chile. Cero almacenamiento sensible de clientas.</small>
     </div>
   </footer>
-
-  <!-- Modal de Administración Secreto (Activado con 3 clics en el logo) -->
-  <div id="secretAdminModal" class="secret-admin-modal" style="display:none;" aria-hidden="true">
-    <div class="secret-admin-card">
-      <button type="button" class="secret-close" id="secretAdminClose" aria-label="Cerrar">&times;</button>
-      
-      <!-- Paso 1: PIN de Seguridad -->
-      <div id="secretPinStep">
-        <h3>Acceso Exclusivo Dueña</h3>
-        <p style="font-size:0.85rem; color:var(--muted); margin:0.5rem 0 1rem;">Ingresa tu PIN de seguridad:</p>
-        <input type="password" id="secretPinInput" maxlength="20" placeholder="•••••••••" class="secret-input" autocomplete="off">
-        <button type="button" id="secretPinBtn" class="btn btn-primary btn-block">Ingresar</button>
-      </div>
-
-      <!-- Paso 2: Panel Simplificado (Solo lo primordial) -->
-      <div id="secretPanelStep" style="display:none;">
-        <h3>Ajustes Rápidos ✨</h3>
-        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:1rem;">Modifica tu anuncio y WhatsApp sin tocar código.</p>
-        
-        <div class="secret-field">
-          <label for="adminWaInput">Enlace / Número WhatsApp:</label>
-          <input type="text" id="adminWaInput" class="secret-input" placeholder="https://wa.me/qr/...">
-        </div>
-
-        <div class="secret-field">
-          <label for="adminBannerInput">Texto de la Barra Superior:</label>
-          <input type="text" id="adminBannerInput" class="secret-input" maxlength="120" placeholder="Anuncio visible arriba">
-          <div class="quick-status-btns">
-            <button type="button" class="quick-btn" data-preset="✨ Fibras Coreanas & 100% Higiene • Agenda Abierta en Talca">🟢 Abierta</button>
-            <button type="button" class="quick-btn" data-preset="✨ ¡Últimos cupos para esta semana en Talca! • Agenda tu cita">🟡 Últimos Cupos</button>
-            <button type="button" class="quick-btn" data-preset="✨ Agenda completa por esta semana • Consulta fechas próximas">🔴 Agenda Llena</button>
-          </div>
-        </div>
-
-        <button type="button" id="startVisualEditBtn" class="btn btn-primary btn-block" style="background:#2E7D32; border-color:#4CAF50; margin-bottom:1rem;">
-          ✏️ Activar Modo Diseñador (Editar Textos y Fotos en Pantalla)
-        </button>
-
-        <button type="button" id="secretSaveBtn" class="btn btn-primary btn-block">
-          💾 Guardar y Aplicar en Vivo
-        </button>
-        <button type="button" id="secretDownloadBtn" class="btn btn-outline btn-block" style="margin-top:0.5rem; font-size:0.78rem;">
-          📥 Descargar config.json para Netlify
-        </button>
-
-        <!-- Resguardo de Seguridad Antierrores -->
-        <div style="margin-top:1.2rem; padding-top:1rem; border-top:1px dashed var(--blush-200); text-align:left;">
-          <label style="font-size:0.74rem; font-weight:700; color:var(--rose); text-transform:uppercase;">🛡️ Seguro Antierrores (Resguardo):</label>
-          <p style="font-size:0.75rem; color:var(--muted); margin:0.3rem 0 0.6rem;">¿Hiciste un cambio por error o se desordenó algo? Vuelve al estado inicial con un clic:</p>
-          <button type="button" id="secretResetFactoryBtn" class="btn btn-outline btn-block" style="font-size:0.78rem; border-color:#C62828; color:#C62828;">
-            🔄 Restaurar Versión Original de Fábrica
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Barra Flotante de Modo Diseñador Visual con Resguardo -->
-  <div id="designerToolbar" class="designer-bar" style="display:none;" aria-hidden="true">
-    <span>✏️ Modo Diseñador</span>
-    <button type="button" id="toggleColorsBtn" class="designer-btn">🎨 Colores</button>
-    <button type="button" id="undoVisualBtn" class="designer-btn" title="Deshacer último guardado">↩️ Deshacer</button>
-    <button type="button" id="resetFactoryBtn" class="designer-btn" style="border-color:#EF5350;" title="Restaurar diseño original si algo se desordenó">🔄 Original</button>
-    <button type="button" id="saveVisualBtn" class="designer-btn btn-save">💾 Guardar Cambios</button>
-    <button type="button" id="downloadHtmlBtn" class="designer-btn">📥 Descargar Web</button>
-    <button type="button" id="exitVisualBtn" class="designer-btn btn-exit">🔒 Salir</button>
-  </div>
-
-  <!-- Selector oculto para subida directa de fotos en alta calidad -->
-  <input type="file" id="hiddenPhotoInput" accept="image/png, image/jpeg, image/webp" style="display:none;" aria-hidden="true">
-
-  <!-- Modal Chic para Encuadre y Reemplazo de Foto -->
-  <div id="photoAdjustModal" class="secret-admin-modal" style="display:none;" aria-hidden="true">
-    <div class="secret-admin-card" style="max-width: 440px;">
-      <button type="button" class="secret-close" id="closePhotoModal" aria-label="Cerrar">&times;</button>
-      <h3 style="font-size:1.2rem; margin-bottom:0.3rem;">📸 Ajustar Encuadre y Foto</h3>
-      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:1rem;">Elige qué parte de la foto deseas enfocar en pantalla:</p>
-      
-      <!-- Botón para subir o cambiar foto -->
-      <button type="button" id="triggerUploadBtn" class="btn btn-outline btn-block" style="margin-bottom:1.2rem; font-size:0.82rem;">
-        📁 Subir / Cambiar por otra foto
-      </button>
-
-      <!-- Presets Rápidos -->
-      <div style="margin-bottom:1rem; text-align:left;">
-        <label style="font-size:0.75rem; font-weight:700; color:var(--rose); text-transform:uppercase;">Enfoque rápido:</label>
-        <div class="quick-status-btns" style="margin-top:0.3rem;">
-          <button type="button" class="quick-btn photo-pos-btn" data-x="50" data-y="15">👁️ Pestañas / Arriba</button>
-          <button type="button" class="quick-btn photo-pos-btn" data-x="50" data-y="50">🎯 Centro</button>
-          <button type="button" class="quick-btn photo-pos-btn" data-x="50" data-y="85">⬇️ Abajo</button>
-          <button type="button" class="quick-btn photo-pos-btn" data-x="25" data-y="50">⬅️ Izquierda</button>
-          <button type="button" class="quick-btn photo-pos-btn" data-x="75" data-y="50">➡️ Derecha</button>
-        </div>
-      </div>
-
-      <!-- Controles con Sliders en Tiempo Real -->
-      <div style="background:var(--bg-page); border:1px solid var(--blush-200); border-radius:var(--radius-sm); padding:0.9rem; margin-bottom:1.2rem; text-align:left;">
-        <div style="margin-bottom:0.75rem;">
-          <div style="display:flex; justify-content:space-between; font-size:0.74rem; font-weight:700; color:var(--dark); margin-bottom:0.2rem;">
-            <span>↕️ Mover Arriba / Abajo:</span>
-            <span id="posYVal">50%</span>
-          </div>
-          <input type="range" id="posYRange" min="0" max="100" value="50" style="width:100%; accent-color:var(--rose); cursor:pointer;">
-        </div>
-
-        <div style="margin-bottom:0.75rem;">
-          <div style="display:flex; justify-content:space-between; font-size:0.74rem; font-weight:700; color:var(--dark); margin-bottom:0.2rem;">
-            <span>↔️ Mover Izquierda / Derecha:</span>
-            <span id="posXVal">50%</span>
-          </div>
-          <input type="range" id="posXRange" min="0" max="100" value="50" style="width:100%; accent-color:var(--rose); cursor:pointer;">
-        </div>
-
-        <div>
-          <div style="display:flex; justify-content:space-between; font-size:0.74rem; font-weight:700; color:var(--dark); margin-bottom:0.2rem;">
-            <span>🔍 Zoom al detalle del ojo:</span>
-            <span id="zoomVal">1.0x</span>
-          </div>
-          <input type="range" id="zoomRange" min="100" max="180" value="100" style="width:100%; accent-color:var(--rose); cursor:pointer;">
-        </div>
-      </div>
-
-      <button type="button" id="applyPhotoModalBtn" class="btn btn-primary btn-block">
-        ✅ Listo (Aplicar Encuadre)
-      </button>
-    </div>
-  </div>
-
-  <!-- Popover Flotante de Paletas y Selector de Colores -->
-  <div id="colorPopover" class="color-picker-popover" style="display:none;" aria-hidden="true">
-    <h4>Paletas Trending Chic & Colores</h4>
-    <div class="preset-grid">
-      <button type="button" class="preset-theme-btn" data-rose="#CE657F" data-blush="#FCE6EC" data-bg="#FAF3F6">
-        <span class="theme-dot" style="background:#CE657F;"></span> French Rosé
-      </button>
-      <button type="button" class="preset-theme-btn" data-rose="#C77D8D" data-blush="#F8DCE3" data-bg="#FFF6F8">
-        <span class="theme-dot" style="background:#C77D8D;"></span> Ballet Silk
-      </button>
-      <button type="button" class="preset-theme-btn" data-rose="#B95878" data-blush="#F7D8E3" data-bg="#FAF5F8">
-        <span class="theme-dot" style="background:#B95878;"></span> Velvet Berry
-      </button>
-      <button type="button" class="preset-theme-btn" data-rose="#C97368" data-blush="#FCE3DB" data-bg="#FDF8F6">
-        <span class="theme-dot" style="background:#C97368;"></span> Rose Gold Glow
-      </button>
-      <button type="button" class="preset-theme-btn" data-rose="#B8727B" data-blush="#F3EAE4" data-bg="#FBF9F7">
-        <span class="theme-dot" style="background:#B8727B;"></span> Dusty Rosé
-      </button>
-      <button type="button" class="preset-theme-btn" data-rose="#A86B73" data-blush="#EFE4DE" data-bg="#FAF7F5">
-        <span class="theme-dot" style="background:#A86B73;"></span> Cashmere Nude
-      </button>
-    </div>
-    
-    <div class="custom-color-inputs">
-      <div class="color-input-item">
-        <label for="customRoseColor">Color Principal:</label>
-        <input type="color" id="customRoseColor" value="#CE657F">
-      </div>
-      <div class="color-input-item">
-        <label for="customBlushColor">Color Suave / Cards:</label>
-        <input type="color" id="customBlushColor" value="#FCE6EC">
-      </div>
-      <button type="button" id="closeColorPopover" class="designer-btn" style="padding:0.3rem 0.6rem; font-size:0.7rem;">Cerrar</button>
-    </div>
-  </div>
 
   <script src="main.js"></script>
 </body>

@@ -216,108 +216,86 @@ netlify-drawer-root {
 .footer-col ul li { font-size: 0.82rem; color: #B5ABB0; margin-bottom: 0.4rem; }
 .footer-bottom { padding-top: 1.2rem; color: #7D7277; font-size: 0.74rem; }
 
-/* Modal Secreto de Administración */
-.secret-admin-modal { position: fixed; inset: 0; background: rgba(34, 28, 30, 0.7); backdrop-filter: blur(8px); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 1rem; }
-.secret-admin-card { background: #FFFFFF; border: 1px solid var(--blush-200); border-radius: var(--radius-lg); padding: 2rem 1.8rem; width: 100%; max-width: 420px; box-shadow: var(--shadow-lg); position: relative; text-align: center; }
-.secret-close { position: absolute; top: 10px; right: 14px; background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--muted); }
-.secret-input { width: 100%; padding: 0.7rem 0.9rem; border: 1px solid var(--blush-200); border-radius: var(--radius-sm); background: var(--bg-page); font: inherit; font-size: 0.88rem; margin: 0.4rem 0 0.8rem; outline: none; }
-.secret-field { text-align: left; margin-bottom: 0.8rem; }
-.secret-field label { font-size: 0.74rem; font-weight: 700; color: var(--rose); text-transform: uppercase; }
-.quick-status-btns { display: flex; gap: 0.35rem; margin-top: 0.3rem; flex-wrap: wrap; }
-.quick-btn { background: var(--blush-100); border: 1px solid var(--blush-200); padding: 0.25rem 0.6rem; border-radius: var(--pill); font-size: 0.72rem; cursor: pointer; font-weight: 600; color: var(--dark); transition: var(--tr); }
-.quick-btn:hover { background: var(--rose); color: #FFFFFF; }
-
-/* Modo Diseñador Visual Activo */
-body.designer-mode-active [contenteditable="true"] { outline: 1.5px dashed var(--rose) !important; outline-offset: 3px; cursor: text !important; }
-body.designer-mode-active [contenteditable="true"]:hover { outline-color: #2E7D32 !important; background-color: rgba(255, 255, 255, 0.4); }
-body.designer-mode-active [contenteditable="true"]:focus { outline: 2px solid var(--rose) !important; background-color: #FFFFFF; }
-
-body.designer-mode-active img {
-  outline: 2.5px dashed var(--rose) !important;
-  outline-offset: -3px;
-  cursor: pointer !important;
-  transition: transform 0.25s ease, filter 0.25s ease, outline-color 0.25s ease;
-}
-body.designer-mode-active img:hover {
-  outline: 2.5px solid #2E7D32 !important;
-  filter: brightness(0.92) contrast(1.05);
-}
-body.designer-mode-active .work-thumb::after,
-body.designer-mode-active .gallery-item::after,
-body.designer-mode-active .card-img-header::after,
-body.designer-mode-active .special-img-wrap::after {
-  content: "📷 Cambiar Foto";
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  background: rgba(30, 22, 27, 0.88);
-  color: #FFFFFF;
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 0.25rem 0.6rem;
-  border-radius: var(--pill);
-  pointer-events: none;
-  z-index: 5;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-  backdrop-filter: blur(4px);
-  border: 1px solid rgba(255,255,255,0.2);
-}
-
-/* Barra Flotante del Diseñador */
-.designer-bar { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); background: #1C1719; color: #FFFFFF; padding: 0.5rem 1rem; border-radius: var(--pill); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); z-index: 10001; display: flex; align-items: center; gap: 0.6rem; max-width: 95vw; flex-wrap: wrap; justify-content: center; border: 1px solid rgba(255, 255, 255, 0.15); }
-.designer-bar span { font-size: 0.76rem; font-weight: 600; color: #EADFD8; }
-.designer-btn { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2); color: #FFFFFF; padding: 0.4rem 0.75rem; border-radius: var(--pill); font: inherit; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: var(--tr); display: inline-flex; align-items: center; gap: 0.3rem; }
-.designer-btn:hover { background: var(--rose); color: #FFFFFF; }
-.designer-btn.btn-save { background: #2E7D32; border-color: #4CAF50; }
-.designer-btn.btn-save:hover { background: #1B5E20; }
-.designer-btn.btn-exit { background: #C62828; border-color: #EF5350; }
-.designer-btn.btn-exit:hover { background: #B71C1C; }
-
-/* Popover Flotante de Colores */
-.color-picker-popover { position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%); background: #FFFFFF; border: 1px solid var(--blush-200); border-radius: var(--radius-md); padding: 1.2rem; box-shadow: var(--shadow-lg); z-index: 10002; width: 320px; max-width: 90vw; color: var(--dark); text-align: left; }
-.color-picker-popover h4 { font-size: 0.95rem; margin-bottom: 0.6rem; color: var(--dark); }
-.preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.8rem; }
-.preset-theme-btn { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.6rem; background: var(--bg-page); border: 1px solid var(--blush-200); border-radius: var(--radius-sm); font: inherit; font-size: 0.75rem; font-weight: 600; cursor: pointer; text-align: left; }
-.preset-theme-btn:hover { border-color: var(--rose); background: #FFFFFF; }
-.theme-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.1); flex-shrink: 0; }
-.custom-color-inputs { display: flex; gap: 0.8rem; align-items: center; padding-top: 0.6rem; border-top: 1px dashed var(--blush-200); justify-content: space-between; }
-.color-input-item { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
-.color-input-item input[type="color"] { width: 44px; height: 32px; border: 1px solid var(--blush-200); border-radius: 6px; cursor: pointer; padding: 0; background: none; }
-
 /* Agendamiento Fácil Estilo Bupa */
 .bupa-card { background: #FFFFFF; border: 1px solid var(--blush-200); border-radius: var(--radius-lg); padding: 2.2rem 1.8rem; box-shadow: var(--shadow-lg); max-width: 680px; margin: 0 auto; text-align: center; }
 .stepper-header { margin-bottom: 2rem; }
 .stepper-progress-track { height: 6px; background: var(--blush-100); border-radius: var(--pill); overflow: hidden; margin-bottom: 0.8rem; }
 .stepper-progress-fill { height: 100%; background: linear-gradient(90deg, var(--rose), var(--rose-light)); border-radius: var(--pill); transition: width 0.35s ease; }
-.stepper-steps-indicator { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 700; color: var(--muted); }
+.stepper-steps-indicator { list-style: none; display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 700; color: var(--muted); }
 .step-num-pill.active { color: var(--rose); }
-.bupa-question { font-size: 1.4rem; color: var(--dark); margin-bottom: 0.3rem; }
+.bupa-question { font-size: 1.4rem; color: var(--dark); margin-bottom: 0.3rem; outline: none; }
 .bupa-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.4rem; }
 .bupa-choices-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
-.bupa-choice-btn { position: relative; overflow: hidden; background: var(--bg-page); border: 1.5px solid var(--blush-200); border-radius: var(--radius-md); padding: 1.1rem 0.95rem; display: flex; align-items: center; gap: 0.85rem; text-align: left; cursor: pointer; transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+.bupa-choice-btn { position: relative; overflow: hidden; background: var(--bg-page); border: 1.5px solid var(--blush-200); border-radius: var(--radius-md); padding: 1.1rem 0.95rem; min-height: 64px; display: flex; align-items: center; gap: 0.85rem; text-align: left; cursor: pointer; transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
 .bupa-choice-btn:hover, .bupa-choice-btn.selected { border-color: var(--rose); background: #FFFFFF; transform: translateY(-3px); box-shadow: 0 10px 24px rgba(206, 101, 127, 0.16); }
 .bupa-choice-icon { font-size: 1.5rem; flex-shrink: 0; }
 .bupa-choice-info strong { display: block; font-size: 0.88rem; color: var(--dark); padding-right: 70px; }
 .bupa-choice-info small { font-size: 0.73rem; color: var(--muted); line-height: 1.25; display: block; margin-top: 2px; }
 .bupa-choice-badge { position: absolute; top: 9px; right: 10px; font-size: 0.64rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; background: var(--blush-100); color: var(--rose); padding: 0.18rem 0.5rem; border-radius: var(--pill); }
 .featured-choice .bupa-choice-badge { background: var(--rose); color: #FFFFFF; }
+
+/* Selector Día y Hora Tipo Bupa */
+.bupa-picker-group { text-align: left; margin-bottom: 1.3rem; }
+.bupa-picker-label { display: block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--rose); margin-bottom: 0.6rem; }
+.bupa-days-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 0.55rem; }
+.bupa-day-btn { background: var(--bg-page); border: 1.5px solid var(--blush-200); border-radius: var(--radius-sm); padding: 0.6rem 0.4rem; min-height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; font: inherit; cursor: pointer; transition: var(--tr); color: var(--dark); }
+.bupa-day-btn .day-wd { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+.bupa-day-btn .day-num { font-size: 0.95rem; font-weight: 700; }
+.bupa-day-btn .day-tag { font-size: 0.62rem; color: var(--rose); font-weight: 600; }
+.bupa-day-btn:hover:not(:disabled) { border-color: var(--rose); background: #FFF; }
+.bupa-day-btn.selected { background: var(--rose); border-color: var(--rose); color: #FFF; box-shadow: 0 6px 16px rgba(206, 101, 127, 0.25); }
+.bupa-day-btn.selected .day-wd, .bupa-day-btn.selected .day-tag { color: #FFF; }
+.bupa-day-btn:disabled { opacity: 0.45; cursor: not-allowed; background: var(--blush-50); }
+
+.bupa-slots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 0.65rem; }
+.bupa-slot-btn { background: #FFF; border: 1.5px solid var(--blush-200); border-radius: var(--radius-sm); padding: 0.7rem 0.6rem; min-height: 52px; font: inherit; font-weight: 700; font-size: 0.92rem; color: var(--dark); cursor: pointer; transition: var(--tr); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.bupa-slot-btn small { font-size: 0.65rem; font-weight: 600; color: #2E7D32; }
+.bupa-slot-btn:hover:not(:disabled) { border-color: var(--rose); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.bupa-slot-btn.selected { background: var(--rose); border-color: var(--rose); color: #FFF; box-shadow: 0 6px 16px rgba(206, 101, 127, 0.3); }
+.bupa-slot-btn.selected small { color: #FFF; }
+.bupa-slot-btn:disabled { background: var(--bg-page); border-color: var(--blush-200); color: var(--muted); opacity: 0.55; cursor: not-allowed; text-decoration: line-through; }
+.bupa-slot-btn:disabled small { color: var(--muted); text-decoration: none; }
+
+.bupa-slot-legend { display: flex; justify-content: center; gap: 1.2rem; font-size: 0.75rem; color: var(--muted); margin-bottom: 0.6rem; }
+.legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+.dot-free { background: var(--rose); }
+.dot-busy { background: #A5979D; }
+
+/* Campos Accesibles Paso 3 y Transferencia Paso 4 */
+.bupa-form-fields { text-align: left; }
+.bupa-field-group { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 1.15rem; }
+.bupa-field-group label { font-size: 0.8rem; font-weight: 700; color: var(--dark); }
+.bupa-text-input { width: 100%; min-height: 48px; padding: 0.75rem 1rem; border: 1.5px solid var(--blush-200); border-radius: var(--radius-sm); font: inherit; font-size: max(1rem, 1em); background: var(--bg-page); color: var(--dark); transition: var(--tr); }
+.bupa-text-input:focus-visible { outline: 3px solid rgba(206, 101, 127, 0.35); border-color: var(--rose); background: #FFF; }
+.bupa-text-input:user-invalid { border-color: #C62828; }
+.bupa-field-hint { font-size: 0.73rem; color: var(--muted); }
+
+:where(a, button, input, select):focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+
+.bupa-hold-badge { display: inline-block; background: #FFF8E1; color: #9E5A00; border: 1px solid #FFE082; border-radius: var(--pill); padding: 0.35rem 1rem; font-size: 0.78rem; font-weight: 700; margin-bottom: 0.8rem; }
+.bank-transfer-card { background: var(--bg-page); border: 1.5px solid var(--blush-200); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.2rem; text-align: left; }
+.bank-transfer-card h4 { font-size: 1rem; color: var(--dark); margin-bottom: 0.75rem; }
+.bank-fields-list { display: grid; gap: 0.4rem; font-size: 0.85rem; margin-bottom: 0.9rem; color: var(--dark); }
+.bank-field-row { display: flex; justify-content: space-between; gap: 0.8rem; border-bottom: 1px dashed var(--blush-200); padding-bottom: 0.35rem; flex-wrap: wrap; }
+.bank-field-row span { color: var(--muted); }
+.bank-field-row strong { color: var(--dark); }
+
 .bupa-trust-note { background: rgba(252, 230, 236, 0.45); border: 1px solid var(--blush-200); border-radius: var(--radius-sm); padding: 0.8rem 1rem; margin-bottom: 1.2rem; display: flex; align-items: flex-start; gap: 0.65rem; text-align: left; font-size: 0.82rem; color: var(--dark); line-height: 1.45; }
 .bupa-trust-note span { font-size: 1.15rem; flex-shrink: 0; margin-top: 1px; }
-.bupa-input-wrap { margin-bottom: 1.2rem; }
-.bupa-name-input { width: 100%; max-width: 440px; padding: 0.85rem 1.1rem; border: 2px solid var(--blush-200); border-radius: var(--radius-md); font: inherit; font-size: 1rem; text-align: center; outline: none; transition: var(--tr); background: var(--bg-page); }
-.bupa-name-input:focus { border-color: var(--rose); background: #FFFFFF; box-shadow: 0 0 0 3px rgba(184, 114, 123, 0.15); }
 .bupa-summary-card { background: var(--blush-50); border: 1px dashed var(--rose); border-radius: var(--radius-sm); padding: 0.8rem 1.2rem; margin-bottom: 1.2rem; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 0.6rem; font-size: 0.82rem; }
 .summary-item .sum-lbl { color: var(--muted); margin-right: 0.3rem; }
 .summary-item strong { color: var(--dark); }
 .bupa-nav-actions { display: flex; justify-content: center; gap: 0.8rem; margin-top: 1.4rem; flex-wrap: wrap; }
+.bupa-nav-actions .btn { min-height: 48px; }
 .btn-block-cta { width: 100%; max-width: 440px; font-size: 0.92rem; padding: 0.95rem; }
-.privacy-tiny-row { margin-bottom: 0.8rem; text-align: center; }
+.privacy-tiny-row { margin-bottom: 0.8rem; text-align: left; }
 
 /* ==========================================================================
    MODO GLAM NOCTURNO (Luxury Midnight Cassis & Velvet Rose Gold)
    Diseño de alta costura, contraste perfecto y elegancia editorial.
    ========================================================================== */
 html.dark-glam {
+  color-scheme: dark;
   --bg-page: #130D11 !important;
   --bg-card: #1D141A !important;
   --blush-50: #251921 !important;
@@ -514,16 +492,49 @@ html.dark-glam .featured-choice .bupa-choice-badge {
   color: #FFF !important;
   border: none !important;
 }
-html.dark-glam .bupa-name-input {
+html.dark-glam .bupa-text-input {
   background: #181015 !important;
   border-color: #4D2B3D !important;
   color: #FFF0F4 !important;
 }
-html.dark-glam .bupa-name-input:focus {
+html.dark-glam .bupa-text-input:focus-visible {
   background: #22161E !important;
   border-color: var(--rose) !important;
   color: #FFF0F4 !important;
-  box-shadow: 0 0 0 3px rgba(217, 110, 138, 0.25) !important;
+}
+html.dark-glam .bupa-day-btn,
+html.dark-glam .bupa-slot-btn,
+html.dark-glam .bank-transfer-card {
+  background: #181015 !important;
+  border-color: #4D2B3D !important;
+  color: #FFF0F4 !important;
+}
+html.dark-glam .bupa-day-btn.selected,
+html.dark-glam .bupa-slot-btn.selected {
+  background: var(--rose) !important;
+  border-color: var(--rose) !important;
+  color: #FFF !important;
+}
+html.dark-glam .bupa-slot-btn small {
+  color: #81C784 !important;
+}
+html.dark-glam .bupa-slot-btn.selected small {
+  color: #FFF !important;
+}
+html.dark-glam .bupa-hold-badge {
+  background: #332411 !important;
+  color: #FFD54F !important;
+  border-color: #6D4C1D !important;
+}
+html.dark-glam .bupa-field-group label,
+html.dark-glam .bank-transfer-card h4,
+html.dark-glam .bank-field-row strong {
+  color: #FFF0F4 !important;
+}
+html.dark-glam .bupa-field-hint,
+html.dark-glam .bank-field-row span,
+html.dark-glam .bupa-slot-legend {
+  color: #CDB3BE !important;
 }
 html.dark-glam .bupa-trust-note {
   background: #251921 !important;
@@ -557,33 +568,6 @@ html.dark-glam .profile-pill {
   background: #331E2A !important;
   border-color: #4D2B3D !important;
   color: #E888A1 !important;
-}
-
-/* Modales y Paneles Administrativos */
-html.dark-glam .secret-admin-card {
-  background: #1F151B !important;
-  border-color: #4D2B3D !important;
-  color: #FFF0F4 !important;
-}
-html.dark-glam .secret-input {
-  background: #181015 !important;
-  border-color: #4D2B3D !important;
-  color: #FFF !important;
-}
-html.dark-glam .quick-btn {
-  background: #2A1A25 !important;
-  border-color: #4D2B3D !important;
-  color: #FFF0F4 !important;
-}
-html.dark-glam .color-picker-popover {
-  background: #1F151B !important;
-  border-color: #4D2B3D !important;
-  color: #FFF0F4 !important;
-}
-html.dark-glam .preset-theme-btn {
-  background: #181015 !important;
-  border-color: #4D2B3D !important;
-  color: #FFF0F4 !important;
 }
 
 /* Footer en Modo Oscuro */

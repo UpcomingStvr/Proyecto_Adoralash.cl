@@ -58,21 +58,23 @@ def audit():
     results.append(log_test("Cero persistencia de datos de clientas (Sin almacenamiento de nombres/notas)", no_client_leak and no_session_storage, 
                             "Los datos personales de las clientas no se graban en el navegador."))
 
-    # Prueba 1.2: Criptografía SHA-256 (Cero contraseñas en texto plano)
-    no_plaintext_pass = "741963852" not in js and "1234" not in js and "sha256" in js
-    results.append(log_test("Cero contraseñas en texto plano (WebCrypto SHA-256 con Salt)", no_plaintext_pass,
-                            "La clave nunca viaja ni se expone en el código fuente; solo se valida por hash criptográfico."))
+    # Prueba 1.2: Criptografía SHA-256 en servidor (Cero contraseñas en texto plano ni hashes expuestos en cliente)
+    admin_fn_src = open(os.path.join(base_dir, "netlify", "functions", "admin.mts"), "r", encoding="utf-8").read()
+    core_fn_src = open(os.path.join(base_dir, "netlify", "lib", "booking-core.mts"), "r", encoding="utf-8").read()
+    no_plaintext_pass = "741963852" not in js and "741963852" not in core_fn_src and "timingSafeEqual" in admin_fn_src and "PIN_HASH" not in js
+    results.append(log_test("Cero contraseñas en texto plano (Validación SHA-256 en servidor)", no_plaintext_pass,
+                            "La clave nunca se expone en el código cliente y se valida en el servidor en tiempo constante."))
 
-    # Prueba 1.3: Protección anti-fuerza bruta
-    has_rate_limit = "lockExpiry" in js and "pinAttempts" in js
-    results.append(log_test("Protección Anti Fuerza Bruta (Bloqueo temporal por reintentos)", has_rate_limit,
-                            "Bloquea intentos automatizados de adivinación de PIN por 60 segundos."))
+    # Prueba 1.3: Protección anti-fuerza bruta en servidor
+    has_rate_limit = "checkRateLimit" in admin_fn_src and "rate/admin_" in admin_fn_src
+    results.append(log_test("Protección Anti Fuerza Bruta en servidor (Bloqueo por IP)", has_rate_limit,
+                            "Bloquea intentos automatizados de adivinación de PIN y spam de reservas desde el backend."))
 
-    # Prueba 1.4: Sanitización de entradas del cliente y prevención XSS en portapapeles
-    has_sanitization = "sanitize" in js or "replace" in js
-    has_paste_clean = "paste" in js and "isContentEditable" in js
-    results.append(log_test("Sanitización activa contra XSS (Inputs y Portapapeles)", has_sanitization and has_paste_clean, 
-                            "Previene inyección de scripts antes de enviar a WhatsApp y al pegar en modo diseñador."))
+    # Prueba 1.4: Sanitización activa y prevención XSS (sin innerHTML dinámico ni edición en cliente)
+    has_sanitization = "clean" in js and "sanitizeText" in core_fn_src
+    no_editor_dom = "contenteditable" not in html.lower() and "contenteditable" not in js.lower()
+    results.append(log_test("Sanitización activa contra XSS y DOM bloqueado en cliente", has_sanitization and no_editor_dom, 
+                            "Sin edición DOM en el navegador; datos sanitizados en cliente y servidor usando textContent."))
 
     # Prueba 1.5: Codificación segura de URI
     has_encode = "encodeURIComponent" in js
@@ -130,11 +132,31 @@ def audit():
                             "Protocolos obsoletos (SSLv2, SSLv3, TLS 1.0/1.1) desactivados."))
 
 
-    print(f"\n{BLUE}--- 4. POLÍTICA DE PRECIOS Y ENFOQUE A CATÁLOGO WSP ---{RESET}")
-    # Verificar que no hay precios como "$", "CLP", etc. en las tarjetas
+    print(f"\n{BLUE}--- 4. POLÍTICA DE PRECIOS Y ABONO PREVIO ---{RESET}")
+    # Verificar que no hay cartas de precios fijas en HTML (valores totales siguen en WhatsApp; solo abono dinámico en backend)
     has_prices = bool(re.search(r'\$\s*\d+[\d\.,]*', html))
-    results.append(log_test("Ausencia de precios explícitos en HTML (según requerimiento)", not has_prices, 
-                            "Los precios se gestionan exclusivamente en el catálogo de WhatsApp."))
+    results.append(log_test("Sin carta de precios en HTML (precios totales en WhatsApp; abono dinámico vía API)", not has_prices, 
+                            "Los valores totales se mantienen en WhatsApp y el monto de abono es dinámico desde la configuración."))
+
+    # Prueba Backend Serverless Seguro
+    booking_fn_path = os.path.join(base_dir, "netlify", "functions", "booking.mts")
+    admin_fn_path = os.path.join(base_dir, "netlify", "functions", "admin.mts")
+    core_path = os.path.join(base_dir, "netlify", "lib", "booking-core.mts")
+    toml_path = os.path.join(base_dir, "netlify.toml")
+    backend_exists = os.path.exists(booking_fn_path) and os.path.exists(admin_fn_path) and os.path.exists(core_path)
+    if backend_exists:
+        b_src = open(booking_fn_path, "r", encoding="utf-8").read()
+        a_src = open(admin_fn_path, "r", encoding="utf-8").read()
+        c_src = open(core_path, "r", encoding="utf-8").read()
+        t_src = open(toml_path, "r", encoding="utf-8").read()
+        atomic_lock = "onlyIfNew: true" in b_src
+        server_auth = "verifyAdminSession" in a_src and "timingSafeEqual" in c_src and "httpOnly: true" in a_src
+        csrf_guard = "isSameOriginRequest" in b_src and "isSameOriginRequest" in a_src
+        static_block = 'from = "/netlify/*"' in t_src and "force = true" in t_src
+        results.append(log_test("Integridad de Agenda Bupa (Bloqueo atómico + Auth en servidor + Anti-CSRF)", atomic_lock and server_auth and csrf_guard and static_block,
+                                "Evita doble reserva simultánea, protege rutas de administración con cookie HttpOnly HMAC y bloquea descargas de código."))
+    else:
+        results.append(log_test("Integridad de Agenda Bupa", False, "Faltan archivos serverless en netlify/"))
 
 
     print(f"\n{BLUE}--- 5. ESTRUCTURA DE DATOS Y SEO LOCAL (TALCA, CHILE) ---{RESET}")
@@ -149,7 +171,7 @@ def audit():
     js_lines = len(js.splitlines())
     total_lines = html_lines + css_lines + js_lines
 
-    compact_code = total_lines <= 2300  # Código conciso que incluye Asesor, Modo Glam Noir, Sello Cero Daño, Stepper y Editor de Fotos/Encuadre HD
+    compact_code = total_lines <= 3200  # Código conciso que incluye Agenda Bupa en vivo, Abono previo, Asesor, Modo Glam Noir y Editor Visual HD
     results.append(log_test(f"Eficiencia de código ({total_lines} líneas totales sin librerías hinchadas)", compact_code, 
                             f"HTML: {html_lines} | CSS: {css_lines} | JS: {js_lines} líneas puras."))
 
